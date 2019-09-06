@@ -1,0 +1,50 @@
+# [[overview]] Overview
+
+Run pasdoc with --markdown link:CommandLine[CommandLine] option to decode a basic subset of https://github.github.com/gfm[Markdown] to significantly reduce visual noise in formatted text.
+
+# [[sup-blocks]] Supported blocks
+
+Only a subset of Markdown blocks is supported. Internally all Markdown blocks are replaced with usual pasdoc tags so only those blocks are implemented which have mapping to pasdoc tags.
+
+* Bold text: +**bold**+ (@bold tag)
+* Italic text: +_italic_+ (@italic tag)
+* Inline code: +`code`+ (@code tag)
+* Long code: (@longcode tag)
+[source]  
+----
+  \```
+  some long code
+  ```
+----
+
+* Unordered lists (@unorderedlist tag)
+[source]  
+----
+* item 1
+* item 2
+----
+* Ordered lists (@orderedlist tag)
+[source]
+----
+1. item 1
+2. item 2
+----
+
+## Notes on lists
+
+Lists are defined with usual format:
+[source]
+----
+[WSP*N]MARKER[item contents]
+NEWLINE
+----
+Where
+
+* `WSP*N` is any number (including zero) of tab `#9` or space `#32`
+* `MARKER` is
+   - `*` or `-` + `WSP` for unordered lists
+   - NUMBER + `.` or `)` + `WSP` for ordered lists
+
+# [[example-unit]] Example unit
+
+See https://raw.githubusercontent.com/pasdoc/pasdoc/master/tests/ok_markdown.pas[test unit of this feature] and http://pasdoc.sourceforge.net/correct_tests_output/html/ok_markdown/[pasdoc output for this test (with --markdown option)].
