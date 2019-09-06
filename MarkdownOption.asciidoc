@@ -44,6 +44,16 @@ Where
 * `MARKER` is
    - `*` or `-` + `WSP` for unordered lists
    - NUMBER + `.` or `)` + `WSP` for ordered lists
+* NEWLINE is empty line
+
+Nested lists are supported as well, each nested list must be indented with at least one more whitespace character than the parent item:
+[source]  
+----
+* item 1
+  * item 1.2
+    * item 1.3
+----
+
 
 # [[example-unit]] Example unit
 
