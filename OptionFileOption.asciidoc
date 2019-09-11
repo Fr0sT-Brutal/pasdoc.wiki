@@ -1,0 +1,35 @@
+# [[overview]] Overview
+
+Use --option-file link:CommandLine[CommandLine] option to make pasdoc read options from file.
+
+# [[details]] Details
+
+* Option file must contain one option per line.
+* Format is `name[=value]` where
+    - `name` is a long option name just like in the command line but without leading dashes (short names are senseless inside a file)
+    - `value` is an option value (if an option requires it of course). Values with spaces must **NOT** be quoted
+* `--option-file` option could be freely mixed with other options thus allowing flexible customization.
+* Regardless the position of `--option-file` option in a command line, options loaded from file will be inserted at the very beginning of arguments list.
+* If a command line contains several `--option-file` options, only the last one is considered
+
+# [[examples]] Examples
+
+Examples of option file contents.
+
+### Good
+
+```
+markdown
+auto-link
+title=My super project
+```
+
+### Bad
+
+```
+no-macro auto-link          // two options per line
+--markdown                  // leading dashes
+title="My super project"    // value is quoted. Quotes will be considered as a part of the title
+output html                 // no `=` character between name and value
+D=MSWINDOWS                 // only long option names allowed
+```
