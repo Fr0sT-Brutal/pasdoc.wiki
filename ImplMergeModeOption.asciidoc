@@ -18,7 +18,16 @@ Also note that only items visible in interface section are considered. Items ski
 
 pasdoc is capable of correctly handling overloaded routines and methods but it needs them declared in **exactly** the same order as implemented.
 
-Moreover, the lists of processed overloaded items must be identical in both sections. If some overloaded routine or method is marked with `@exclude` tag in interface section, it has to be marked in implementation section as well. If some overloaded method is ignored according to visibility settings while other methods with the same name are not (quite an odd case, isn't it?), this method has to be marked with `@exclude` tag in implementation section.
+If some overloaded routine or method is marked with `@exclude` tag in interface section, it doesn't need this tag in implementation section but anyway has to follow the order.
+Case of overloaded methods when some of them are ignored according to visibility settings while others are not is not officially supported (that's an odd case anyway).
+```pascal
+  Insane = class
+  private
+    constructor Create(a: Byte); overload; // will break things
+  public
+    constructor Create; overload;
+  end;
+```
 
 # [[example]] Example
 
