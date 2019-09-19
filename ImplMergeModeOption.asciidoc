@@ -16,7 +16,9 @@ Also note that only items visible in interface section are considered. Items ski
 
 ## [[overloads]] Overloads
 
-pasdoc is capable of correctly handling overloaded routines and methods but it needs them declared in exactly the same order as implemented.
+pasdoc is capable of correctly handling overloaded routines and methods but it needs them declared in **exactly** the same order as implemented.
+
+Moreover, the lists of processed overloaded items must be identical in both sections. If some overloaded routine or method is marked with `@exclude` tag in interface section, it has to be marked in implementation section as well. If some overloaded method is ignored according to visibility settings while other methods with the same name are not (quite an odd case, isn't it?), this method has to be marked with `@exclude` tag in implementation section.
 
 # [[example]] Example
 
