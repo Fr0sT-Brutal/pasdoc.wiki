@@ -1,0 +1,60 @@
+# [[overview]] Overview
+
+By default pasdoc reads all identifiers and descriptions only from interface section of a unit. This could appear inconvenient if descriptions have much text - type declarations become too long and hard to navigate. With --impl-merge-mode link:CommandLine[CommandLine] option pasdoc could be instructed to take descriptions from implementation section as well.
+
+# [[details]] Details
+
+There are 3 possible values of the option:
+
+  - `notempty` - Info is taken from interface, if it's empty - from implementation
+  - `join` (recommended) - Info is concatenated smartly: if info from interface is contained at the start of info from implementation, it won't be doubled. This allows writing short abstract in interface and repeat it along with full description in implementation
+  - `preferimpl` - Info is taken from implementation, if it's empty - from interface
+
+Note that above options influence descriptions only. Used units are concatenated always in the same way.
+
+Also note that only items visible in interface section are considered. Items skipped by visibility level or by `@exclude` tag are ignored.
+
+## [[overloads]] Overloads
+
+pasdoc is capable of correctly handling overloaded routines and methods but it needs them declared in exactly the same order as implemented.
+
+# [[example]] Example
+
+Having this unit
+```
+unit parse_impl_test;
+
+interface
+
+// @name does something
+procedure Foo;
+// @name does something else
+procedure Bar;
+
+implementation
+
+// @name does something
+// @returns nothing
+procedure Foo;
+begin
+end;
+
+// @raises Exception
+procedure Bar;
+begin
+end;
+
+end.
+```
+
+- `notempty`:
+  * `Foo`: result is `Foo does something`
+  * `Bar`: result is `Bar does something else`
+- `join`:
+  * `Foo`: result is `Foo does something\n@returns nothing`
+  * `Bar`: result is `Bar does something else\n@raises Exception`
+- `preferimpl`:
+  * `Foo`: result is `Foo does something\n@returns nothing`
+  * `Bar`: result is `@raises Exception`
+
+As you see, `join` mode is the most universal one.
