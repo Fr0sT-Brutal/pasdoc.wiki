@@ -4,11 +4,16 @@ Use special `@<path-to-file>` link:CommandLine[CommandLine] option to make pasdo
 
 # [[details]] Details
 
+* There could be any number of `@<path-to-file>` options and they could be freely mixed with other options thus allowing flexible customization. The rule is simple: every `@<path-to-file>` option is replaced by the contents of the file.
 * Config file must contain one option per line.
 * Format is `name[=value]` where
     - `name` is a long option name just like in the command line but without leading dashes (short names are senseless inside a file)
     - `value` is an option value (if an option requires it of course). Values with spaces must **NOT** be quoted
-* There could be any number of `@<path-to-file>` options and they could be freely mixed with other options thus allowing flexible customization. The rule is simple: every `@<path-to-file>` option is replaced by the contents of the file.
+* Option values inside config file could contain macros that are replaced with actual values. Currently supported macros:
+    - `$CFG_PATH` - directory of current config file without trailing path separator. This allows linking to a file near the config.
+
+      auto-link-exclude=$CFG_PATH\autolink-excl
+
 
 # [[examples]] Examples
 
