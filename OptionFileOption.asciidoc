@@ -1,20 +1,18 @@
 # [[overview]] Overview
 
-Use --option-file link:CommandLine[CommandLine] option to make pasdoc read options from file.
+Use special `@<path-to-file>` link:CommandLine[CommandLine] option to make pasdoc read options from file. This is similar to how FPC allows specifying config files.
 
 # [[details]] Details
 
-* Option file must contain one option per line.
+* Config file must contain one option per line.
 * Format is `name[=value]` where
     - `name` is a long option name just like in the command line but without leading dashes (short names are senseless inside a file)
     - `value` is an option value (if an option requires it of course). Values with spaces must **NOT** be quoted
-* `--option-file` option could be freely mixed with other options thus allowing flexible customization.
-* Regardless the position of `--option-file` option in a command line, options loaded from file will be inserted at the very beginning of arguments list.
-* If a command line contains several `--option-file` options, only the last one is considered
+* There could be any number of `@<path-to-file>` options and they could be freely mixed with other options thus allowing flexible customization. The rule is simple: every `@<path-to-file>` option is replaced by the contents of the file.
 
 # [[examples]] Examples
 
-Examples of option file contents.
+Examples of config file contents.
 
 ### Good
 
