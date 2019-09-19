@@ -60,3 +60,7 @@ end.
   * `Bar`: result is `@raises Exception`
 
 As you see, `join` mode is the most universal one.
+
+# [[example-unit]] Example unit
+
+See the https://github.com/pasdoc/pasdoc/blob/master/tests/testcases/ok_parse_impl.pas[test unit of this feature] and https://raw.githubusercontent.com/pasdoc/pasdoc/master/tests/testcases_output/html/ok_parse_impl/ok_parse_impl.html[pasdoc output for this test (generated with --impl-merge-mode=join option)].
